@@ -9,4 +9,4 @@ spec:
     spec:
       containers:
         - name: fia-api
-          image: ghcr.io/fiaisis/fia-api@sha256:ac21cb3df34d82f37d18f7b39f92edc060bd0e92472aae40ff84cf60476f5892
+          image: ghcr.io/fiaisis/fia-api@sha256:00ce8b3e9c40c2f34f2d4aebed1aad02e292b2ad786804763296f112c05eab5f

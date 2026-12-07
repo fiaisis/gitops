@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: management-landing-page
-          image: ghcr.io/fiaisis/management-landing-page@sha256:cf2fb58f17ed05436a542651a59d084f5b6b5507708af6e18f9a0c2ade4bc90e
+          image: ghcr.io/fiaisis/management-landing-page@sha256:4d7c2780e8fa4115d1075eb43e1a80948ee04997fe59d632366421d3e84e17f3
           ports:
             - name: web-port
               protocol: TCP

@@ -50,6 +50,11 @@ spec:
               secretKeyRef:
                 name: fia-auth
                 key: jwt_signing_key
+          - name: REFRESH_JWT_SECRET
+            valueFrom:
+              secretKeyRef:
+                name: fia-auth
+                key: refresh_jwt_signing_key
         ports:
           - name: api-port
             protocol: TCP

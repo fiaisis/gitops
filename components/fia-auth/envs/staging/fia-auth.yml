@@ -16,4 +16,4 @@ spec:
     spec:
       containers:
         - name: fia-auth
-          image: ghcr.io/fiaisis/fia-auth@sha256:45364637f366dbeba72014f0a54c1c322fc479e7ccf175b7ef90a74331f8b792
+          image: ghcr.io/fiaisis/fia-auth@sha256:3da3a27d072461f21dcb1180ee98f9f29a269b567925c2b0e58619b398910343

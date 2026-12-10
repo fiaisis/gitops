@@ -9,4 +9,4 @@ spec:
     spec:
       containers:
         - name: plotting-service
-          image: ghcr.io/fiaisis/plotting-service@sha256:13c531a8b8dc06e63445195373b10e8d63b150605a752c5f081f1fb7e8e49b49
+          image: ghcr.io/fiaisis/plotting-service@sha256:611540564558da9d27c6f13ff1ea5c3d1dade2c8ca622225522af7589b6ba08e

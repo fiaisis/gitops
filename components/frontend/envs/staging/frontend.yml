@@ -9,4 +9,4 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: ghcr.io/fiaisis/frontend@sha256:ad75b40422be4020b21b2134c934b0d936b68a7fa6cfd18887c517537834cc37
+          image: ghcr.io/fiaisis/frontend@sha256:a32c8d145515b1de7312cbc90b024faffd7baa1125beedb54744675c6276aca4

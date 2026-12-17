@@ -183,6 +183,22 @@ holds a reference on `tls` and `rmmod tls` alone fails with `EAGAIN`. And it doe
 boot path: `tls.ko` is bundled in every node's initrd alongside a `/etc/modprobe.d` copy frozen at
 image build time, so anything loading `tls` from the initramfs bypasses this blacklist entirely.
 
+### This mitigation is temporary — remove it once the kernel is patched
+
+**CVE-2026-145930 is worked around here, not fixed.** Every node still runs a kernel that contains
+the bug; the DaemonSet only makes the vulnerable code unreachable by keeping `tls` out of the kernel.
+As of writing Canonical lists every jammy kernel flavour as still Vulnerable with no fixed package,
+so there was nothing to patch to. **When a fixed kernel ships, upgrade the nodes and then tear this
+component down** — remove the Applications from `apps/dirtywrap-mitigation/deployment.yml`, delete
+`components/dirtywrap-mitigation/`, and delete `/etc/modprobe.d/dirtywrap.conf` from every node, since
+ArgoCD `prune` will not remove that file for you. Leaving it in place after a kernel upgrade is not
+harmless: it keeps blocking `tls` for anything that later wants kTLS, and a blacklist that silently
+disables a feature is worse than one nobody remembers.
+
+The upstream fix is `6.1.195`, `6.6.165`, `6.12.122`, `6.18.68` or `7.3.9` depending on branch; check
+the Canonical tracker for the jammy revision rather than the upstream number, and remember a rebuilt
+CAPI node returns unmitigated until the DaemonSet re-asserts.
+
 ### Manifests are mostly not commented
 
 YAML under `apps/` and `components/` carries few explanatory comments: manifests here are considered

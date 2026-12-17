@@ -1,0 +1,64 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: dirtywrap-mitigation
+spec:
+  selector:
+    matchLabels:
+      app: dirtywrap-mitigation
+  template:
+    metadata:
+      labels:
+        app: dirtywrap-mitigation
+    spec:
+      serviceAccountName: dirtywrap-mitigation
+      priorityClassName: system-node-critical
+      tolerations:
+        - operator: Exists
+      containers:
+        - name: mitigate
+          image: alpine:3.20
+          command:
+            - /bin/sh
+            - -c
+            - |
+              set -eu
+              conf=/host-etc-modprobe-d/dirtywrap.conf
+              ensure() {
+                if [ ! -e "$conf" ] || ! grep -q '^install tls ' "$conf"; then
+                  printf 'blacklist tls\ninstall tls /bin/false\n' > "$conf"
+                  echo "wrote $conf"
+                fi
+                if grep -q '^tls ' /proc/modules; then
+                  for dep in $(ls /sys/module/tls/holders/ 2>/dev/null); do
+                    rmmod "$dep" && echo "unloaded dependent $dep"
+                  done
+                  if rmmod tls; then
+                    echo "unloaded tls"
+                  else
+                    echo "tls is in use, node needs a reboot to unload it"
+                  fi
+                fi
+              }
+              ensure
+              while true; do
+                sleep 60
+                ensure
+              done
+          resources:
+            requests:
+              cpu: 10m
+              memory: 16Mi
+            limits:
+              cpu: 100m
+              memory: 64Mi
+          securityContext:
+            privileged: true
+          volumeMounts:
+            - name: modprobe-d
+              mountPath: /host-etc-modprobe-d
+      volumes:
+        - name: modprobe-d
+          hostPath:
+            path: /etc/modprobe.d
+            type: DirectoryOrCreate

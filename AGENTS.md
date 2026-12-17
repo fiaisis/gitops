@@ -160,6 +160,20 @@ Because `prod_release.yml` **blindly overwrites `envs/production/<service>.yml` 
 *(Note: `README.md`'s example tree shows `envs/prod/` and `variants/prod/`; in the actual repo on
 `main`, most components use `envs/production/` and `variants/production/`.)*
 
+### Node-level agents are not microservices
+
+`components/dirtywrap-mitigation/` is the exception to the service layout above: it is a privileged
+DaemonSet that hardens the node OS rather than a deployable service, so it has only `base/` and
+`envs/staging/`, and it is deliberately absent from `prod_release.yml`'s `SERVICES_TO_UPDATE` (there
+is no `envs/production/` to promote into, and the `cp` step would fail on it anyway).
+
+Two things about it are not visible from the manifests. Its container writes
+`/etc/modprobe.d/dirtywrap.conf` on the **host** through a hostPath mount, so ArgoCD `prune` removes
+the DaemonSet but never removes that file from the nodes — uninstalling the component leaves the
+blacklist behind, and clearing it needs node access. And the DaemonSet re-asserts both the file and
+the unloaded `tls` module every 60s, which is what keeps `selfHeal` meaningful for a change that
+lives outside the Kubernetes API.
+
 ### Manifests are mostly not commented
 
 YAML under `apps/` and `components/` carries few explanatory comments: manifests here are considered

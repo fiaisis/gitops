@@ -163,16 +163,25 @@ Because `prod_release.yml` **blindly overwrites `envs/production/<service>.yml` 
 ### Node-level agents are not microservices
 
 `components/dirtywrap-mitigation/` is the exception to the service layout above: it is a privileged
-DaemonSet that hardens the node OS rather than a deployable service, so it has only `base/` and
-`envs/staging/`, and it is deliberately absent from `prod_release.yml`'s `SERVICES_TO_UPDATE` (there
-is no `envs/production/` to promote into, and the `cp` step would fail on it anyway).
+DaemonSet that hardens the node OS rather than a deployable service, so it is deliberately absent
+from `prod_release.yml`'s `SERVICES_TO_UPDATE` and is never promoted by the workflow — each cluster
+gets its own hand-written Application in `apps/dirtywrap-mitigation/deployment.yml` pointing at a
+separate overlay (`envs/staging/`, `envs/production/`, `envs/management/`). All three overlays are
+currently identical; they exist so that a cluster can diverge without editing another's.
 
-Two things about it are not visible from the manifests. Its container writes
+The management-cluster Application uses `project: default` with
+`server: https://kubernetes.default.svc`, following the other management-targeted Applications, since
+neither the `staging` nor the `prod` AppProject describes that cluster.
+
+Three things about it are not visible from the manifests. Its container writes
 `/etc/modprobe.d/dirtywrap.conf` on the **host** through a hostPath mount, so ArgoCD `prune` removes
 the DaemonSet but never removes that file from the nodes — uninstalling the component leaves the
-blacklist behind, and clearing it needs node access. And the DaemonSet re-asserts both the file and
-the unloaded `tls` module every 60s, which is what keeps `selfHeal` meaningful for a change that
-lives outside the Kubernetes API.
+blacklist behind, and clearing it needs node access. The DaemonSet re-asserts both the file and the
+unloaded `tls` module every 60s, which is what keeps `selfHeal` meaningful for a change that lives
+outside the Kubernetes API; it also removes dependent modules before `rmmod`, because `bonding`
+holds a reference on `tls` and `rmmod tls` alone fails with `EAGAIN`. And it does **not** cover the
+boot path: `tls.ko` is bundled in every node's initrd alongside a `/etc/modprobe.d` copy frozen at
+image build time, so anything loading `tls` from the initramfs bypasses this blacklist entirely.
 
 ### Manifests are mostly not commented
 

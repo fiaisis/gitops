@@ -1,0 +1,21 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: dirtywrap-mitigation-staging
+  namespace: argocd
+spec:
+  destination:
+    name: staging
+    namespace: security
+  project: staging
+  source:
+    path: components/dirtywrap-mitigation/envs/staging
+    repoURL: https://github.com/interactivereduction/gitops.git
+    targetRevision: HEAD
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+      - CreateNamespace=true

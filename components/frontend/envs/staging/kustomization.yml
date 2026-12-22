@@ -8,4 +8,4 @@ patches:
 
 images:
 - name: ghcr.io/fiaisis/frontend
-  digest: sha256:8d74bf34cbf644f8dfb34b4ca50c0ffed69bbcec18317662d5a28329258d2898
+  digest: sha256:b6f202d292ec594dec88dcad14e10c16cb054401d79129841479a482f6dfc9cf

@@ -5,3 +5,7 @@ resources:
 patches:
 - path: frontend.yml
 - path: httproute.yml
+
+images:
+- name: ghcr.io/fiaisis/frontend
+  digest: sha256:8d74bf34cbf644f8dfb34b4ca50c0ffed69bbcec18317662d5a28329258d2898

@@ -11,3 +11,7 @@ patchesStrategicMerge:
   - fia-api.yml
   - fia-api-secret.yml
   - httproute.yml
+
+images:
+  - name: ghcr.io/fiaisis/fia-api
+    digest: sha256:2762b028a5a4fc627f0070c9d22fd5181be15866c2db38adff063a716c0680c4

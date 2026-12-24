@@ -9,4 +9,4 @@ spec:
     spec:
       containers:
         - name: scigateway
-          image: ghcr.io/fiaisis/scigateway@sha256:b98f88bf6f36cee2294c2df2aec923cc271d28c37c23ae12c68dd6a3ccd4d83f
+          image: ghcr.io/fiaisis/scigateway@sha256:cf307a7306f0da92ea2aa428922be10e1790f076e120c66f0def8c5d978cf21c

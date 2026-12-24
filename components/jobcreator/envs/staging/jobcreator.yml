@@ -10,10 +10,10 @@ spec:
       serviceAccountName: jobcreator
       containers:
         - name: jobcreator
-          image: ghcr.io/fiaisis/jobcreator@sha256:77d911e294bdf9abc6c09bd855f3aea0bac55d8f3d02c9a2623f466d6e7a6917
+          image: ghcr.io/fiaisis/jobcreator@sha256:5e9a0763673e0711859b1a729a53a7753fab88a821bd7c3fc97f299504f702f6
           env:
             - name: WATCHER_SHA
-              value: b2bfb94df778165b79ab4a4051533a38b35b08f9ad0769f7ec6dfb6a7220279d
+              value: 133975f61d0d426618eb8f09d3cd0a513f060f789a4ecd01f28b5c04059e9ecd
             - name: DEFAULT_RUNNER_SHA
               value: 7bf359f7996be5cb879e586f63c7c49b62dce6015e8a30b198810406d636ca22
             - name: IMAGING_RUNNER_SHA

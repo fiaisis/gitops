@@ -9,4 +9,4 @@ spec:
     spec:
       containers:
         - name: rundetection
-          image: ghcr.io/fiaisis/rundetection@sha256:3715f8a0f83791ce26bb60bc5ff87eae9f58e358ef2e01d363002cee5fc34867
+          image: ghcr.io/fiaisis/rundetection@sha256:a338d1138766602e4d5710b77747f0c0b46b4e17ccee161e074dff6c98f565e5
